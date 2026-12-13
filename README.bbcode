@@ -1,0 +1,22 @@
+[h1]Adaptive Voxel Tiling[/h1]
+
+Removes the blocky, pixelated ground textures on large planets.
+
+The voxel shader works out texture coordinates in single precision, so the bigger the planet, the coarser the blocks the ground texture snaps into: up to 1.6 cm on a vanilla 120 km planet and 12.5 cm on a 1200 km one. Only the nearest texture level is free of them, so the mod stretches that level out to where the blocks shrink to two pixels on screen.
+
+Mods can't reach the cause in the renderer, so this is a workaround. Plugin users should use LOD Fixes instead and turn on [i]Fix texture pixelation[/i], which keeps the vanilla tiling.
+
+[h2]What changes[/h2]
+[list]
+[*][b]Adapts as you go[/b] - the range follows the planet or asteroid you are near, where on it you are, your resolution and your field of view setting.
+[*][b]Distant terrain keeps its look[/b] - the farther texture levels are laid out again, so they still switch close to where they did before.
+[*][b]Every voxel material[/b] - vanilla and modded, at every voxel shader quality.
+[/list]
+
+[h2]Notes[/h2]
+[list]
+[*]Within that range close terrain mostly shows the finest texture layer, so it repeats a little more than in vanilla.
+[*]Zoomed views (camera blocks, turrets) can still show some blocks, as in vanilla.
+[*]Don't combine it with other mods that change voxel tiling while the game runs.
+[*]Runs on clients only and does nothing on dedicated servers. No settings, and nothing is saved to the world, so it can be added or removed at any time.
+[/list]
